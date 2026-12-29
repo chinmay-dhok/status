@@ -1,0 +1,141 @@
+{
+  "updatedAt": "2026-12-29T19:46:27Z",
+  "services": [
+    {
+      "id": "portfolio",
+      "name": "Portfolio (chinmaydhok.com)",
+      "url": "https://chinmaydhok.com/",
+      "up": true,
+      "statusCode": 200,
+      "latencyMs": 3144,
+      "uptimePct": 100.0,
+      "history": [
+        {
+          "ts": "2026-12-29T19:46:27Z",
+          "up": true,
+          "code": 200,
+          "ms": 3144
+        }
+      ]
+    },
+    {
+      "id": "hub",
+      "name": "Zero-Trust Hub API",
+      "url": "https://hub.chinmaydhok.com/api/health",
+      "up": true,
+      "statusCode": 200,
+      "latencyMs": 701,
+      "uptimePct": 100.0,
+      "history": [
+        {
+          "ts": "2026-12-29T19:46:27Z",
+          "up": true,
+          "code": 200,
+          "ms": 701
+        }
+      ]
+    },
+    {
+      "id": "learning",
+      "name": "Learning Cloud Gate",
+      "url": "https://learning.chinmaydhok.com/",
+      "up": true,
+      "statusCode": 200,
+      "latencyMs": 2489,
+      "uptimePct": 100.0,
+      "history": [
+        {
+          "ts": "2026-12-29T19:46:27Z",
+          "up": true,
+          "code": 200,
+          "ms": 2489
+        }
+      ]
+    },
+    {
+      "id": "analytics",
+      "name": "First-Party Analytics Worker",
+      "url": "https://analytics.chinmaydhok.com/health",
+      "up": true,
+      "statusCode": 200,
+      "latencyMs": 1685,
+      "uptimePct": 100.0,
+      "history": [
+        {
+          "ts": "2026-12-29T19:46:27Z",
+          "up": true,
+          "code": 200,
+          "ms": 1685
+        }
+      ]
+    },
+    {
+      "id": "mcp",
+      "name": "Hub MCP Worker",
+      "url": "https://mcp.chinmaydhok.com/health",
+      "up": true,
+      "statusCode": 200,
+      "latencyMs": 621,
+      "uptimePct": 100.0,
+      "history": [
+        {
+          "ts": "2026-12-29T19:46:27Z",
+          "up": true,
+          "code": 200,
+          "ms": 621
+        }
+      ]
+    },
+    {
+      "id": "bootcamp",
+      "name": "Bootcamp Redirect",
+      "url": "https://bootcamp.chinmaydhok.com/",
+      "up": true,
+      "statusCode": 200,
+      "latencyMs": 2615,
+      "uptimePct": 100.0,
+      "history": [
+        {
+          "ts": "2026-12-29T19:46:27Z",
+          "up": true,
+          "code": 200,
+          "ms": 2615
+        }
+      ]
+    },
+    {
+      "id": "cost-monitor",
+      "name": "Cost Monitor Collector (Cloud Run)",
+      "url": "https://cost-monitor-collector-saijouud3q-uc.a.run.app/health",
+      "up": true,
+      "statusCode": 200,
+      "latencyMs": 418,
+      "uptimePct": 100.0,
+      "history": [
+        {
+          "ts": "2026-12-29T19:46:27Z",
+          "up": true,
+          "code": 200,
+          "ms": 418
+        }
+      ]
+    },
+    {
+      "id": "ambient-macro",
+      "name": "Ambient Macro Engine (Cloud Run)",
+      "url": "https://ambient-macro-engine-x7zw5hxsga-el.a.run.app/health",
+      "up": true,
+      "statusCode": 200,
+      "latencyMs": 186,
+      "uptimePct": 100.0,
+      "history": [
+        {
+          "ts": "2026-12-29T19:46:27Z",
+          "up": true,
+          "code": 200,
+          "ms": 186
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none';">
+  <meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f5f6" media="(prefers-color-scheme: light)">
+  <meta name="description" content="Live uptime, latency, and incident status for the chinmaydhok.com ecosystem.">
+  <title>Status — chinmaydhok.com Ecosystem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&family=Google+Sans+Flex:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>chinmaydhok.com</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">Status</span>
+      </div>
+      <div class="topbar-actions">
+        <a class="pill-link" href="https://chinmaydhok.com/">Portfolio</a>
+        <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle light or dark theme">Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero-banner" id="overall-banner" aria-live="polite">
+      <div class="banner-left">
+        <span class="status-ring" id="overall-ring" aria-hidden="true"></span>
+        <div>
+          <p class="eyebrow">REAL-TIME ECOSYSTEM HEALTH · ₹0.00/MO</p>
+          <h1 id="overall-title">Loading live status…</h1>
+          <p class="meta-line" id="overall-meta">Checking 8 production endpoints every 15 minutes via GitHub Actions.</p>
+        </div>
+      </div>
+      <dl class="hero-kpis">
+        <div class="kpi"><dt>Operational</dt><dd id="kpi-up">—</dd></div>
+        <div class="kpi"><dt>Avg Latency</dt><dd id="kpi-lat">—</dd></div>
+        <div class="kpi"><dt>Rolling Uptime</dt><dd id="kpi-pct">—</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel" aria-labelledby="services-heading">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">MONITORED SURFACES</p>
+          <h2 id="services-heading">Production Endpoints</h2>
+        </div>
+        <span class="updated-pill" id="last-checked">Updated: —</span>
+      </div>
+      <div class="services-list" id="services-list"></div>
+    </section>
+
+    <footer class="foot">
+      <p>Automated checks run every 15 minutes on <a href="https://github.com/chinmay-dhok/status">github.com/chinmay-dhok/status</a> · Times displayed in IST (UTC+05:30).</p>
+    </footer>
+  </main>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
