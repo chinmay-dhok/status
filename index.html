@@ -8,6 +8,10 @@
   <meta name="theme-color" content="#f4f5f6" media="(prefers-color-scheme: light)">
   <meta name="description" content="Live uptime, latency, and incident status for the chinmaydhok.com ecosystem.">
   <title>Status — chinmaydhok.com Ecosystem</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/logo.svg">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&family=Google+Sans+Flex:wght@400;500;600;700&display=swap">
@@ -23,7 +27,22 @@
         <span class="brand-sub">Status</span>
       </div>
       <div class="topbar-actions">
-        <a class="pill-link" href="https://chinmaydhok.com/">Portfolio</a>
+        <a class="pill-link" href="https://app.chinmaydhok.com/" target="_blank" rel="noopener noreferrer">Chinmay OS</a>
+        <div class="eco-switcher-wrap" id="eco-switcher-wrap">
+          <button type="button" class="pill-btn eco-switcher-btn" id="eco-switcher-btn" aria-label="Open ecosystem app switcher" aria-expanded="false" aria-haspopup="menu" aria-controls="eco-switcher-menu" title="Ecosystem apps">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="5" cy="5" r="2"></circle>
+              <circle cx="12" cy="5" r="2"></circle>
+              <circle cx="19" cy="5" r="2"></circle>
+              <circle cx="5" cy="12" r="2"></circle>
+              <circle cx="12" cy="12" r="2"></circle>
+              <circle cx="19" cy="12" r="2"></circle>
+              <circle cx="5" cy="19" r="2"></circle>
+              <circle cx="12" cy="19" r="2"></circle>
+              <circle cx="19" cy="19" r="2"></circle>
+            </svg>
+          </button>
+        </div>
         <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle light or dark theme">Theme</button>
       </div>
     </div>
