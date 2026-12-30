@@ -18,8 +18,5 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  baseline:
-    uses: chinmay-dhok/.github/.github/workflows/security-baseline.yml@main
-    with:
-      run_trivy: true
-      run_gitleaks: true
+  security:
+    uses: chinmay-dhok/.github/.github/workflows/security-scan.yml@main
