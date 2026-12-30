@@ -240,7 +240,15 @@ h1 {
 .foot a:hover { text-decoration: underline; }
 
 @media (max-width: 640px) {
-  .hero-kpis { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .topbar { padding: 0.5rem 0.65rem 0; }
+  .topbar-inner { padding: 0.45rem 0.7rem; gap: 0.45rem; }
+  .brand { font-size: 0.84rem; min-width: 0; gap: 0.35rem; }
+  .topbar-actions { gap: 0.35rem; flex-shrink: 0; }
+  .topbar-actions .pill-link { display: none; }
+  #theme-toggle { padding: 0.32rem 0.6rem; font-size: 0.75rem; }
+  .hero-kpis { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem; }
+  .kpi { padding: 0.55rem 0.6rem; min-width: 0; }
+  .kpi dd { font-size: clamp(0.95rem, 4.1vw, 1.15rem); overflow-wrap: break-word; }
   .bars { grid-template-columns: repeat(24, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -292,6 +300,6 @@ h1 {
 }
 .eco-dock-item.is-active { background: rgba(129, 201, 149, 0.16); color: var(--green); }
 @media (max-width: 768px) {
-  .eco-dock { display: grid; }
-  body { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+  body.has-eco-dock .eco-dock { display: grid; }
+  body.has-eco-dock { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
 }
