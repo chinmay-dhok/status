@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T18:56:04Z",
+  "updatedAt": "2026-12-30T21:39:40Z",
   "services": [
     {
       "id": "portfolio",
@@ -7,7 +7,7 @@
       "url": "https://chinmaydhok.com/",
       "up": true,
       "statusCode": 200,
-      "latencyMs": 851,
+      "latencyMs": 376,
       "uptimePct": 100.0,
       "history": [
         {
@@ -45,6 +45,12 @@
           "up": true,
           "code": 200,
           "ms": 851
+        },
+        {
+          "ts": "2026-12-30T21:39:40Z",
+          "up": true,
+          "code": 200,
+          "ms": 376
         }
       ]
     },
@@ -54,7 +60,7 @@
       "url": "https://hub.chinmaydhok.com/api/health",
       "up": true,
       "statusCode": 200,
-      "latencyMs": 671,
+      "latencyMs": 320,
       "uptimePct": 100.0,
       "history": [
         {
@@ -92,6 +98,12 @@
           "up": true,
           "code": 200,
           "ms": 671
+        },
+        {
+          "ts": "2026-12-30T21:39:40Z",
+          "up": true,
+          "code": 200,
+          "ms": 320
         }
       ]
     },
@@ -101,7 +113,7 @@
       "url": "https://learning.chinmaydhok.com/",
       "up": true,
       "statusCode": 200,
-      "latencyMs": 1502,
+      "latencyMs": 1626,
       "uptimePct": 100.0,
       "history": [
         {
@@ -139,6 +151,12 @@
           "up": true,
           "code": 200,
           "ms": 1502
+        },
+        {
+          "ts": "2026-12-30T21:39:40Z",
+          "up": true,
+          "code": 200,
+          "ms": 1626
         }
       ]
     },
@@ -148,7 +166,7 @@
       "url": "https://analytics.chinmaydhok.com/health",
       "up": true,
       "statusCode": 200,
-      "latencyMs": 725,
+      "latencyMs": 102,
       "uptimePct": 100.0,
       "history": [
         {
@@ -186,6 +204,12 @@
           "up": true,
           "code": 200,
           "ms": 725
+        },
+        {
+          "ts": "2026-12-30T21:39:40Z",
+          "up": true,
+          "code": 200,
+          "ms": 102
         }
       ]
     },
@@ -195,7 +219,7 @@
       "url": "https://mcp.chinmaydhok.com/health",
       "up": true,
       "statusCode": 200,
-      "latencyMs": 599,
+      "latencyMs": 101,
       "uptimePct": 100.0,
       "history": [
         {
@@ -233,6 +257,12 @@
           "up": true,
           "code": 200,
           "ms": 599
+        },
+        {
+          "ts": "2026-12-30T21:39:40Z",
+          "up": true,
+          "code": 200,
+          "ms": 101
         }
       ]
     },
@@ -242,7 +272,7 @@
       "url": "https://bootcamp.chinmaydhok.com/",
       "up": true,
       "statusCode": 200,
-      "latencyMs": 2508,
+      "latencyMs": 2400,
       "uptimePct": 100.0,
       "history": [
         {
@@ -280,6 +310,12 @@
           "up": true,
           "code": 200,
           "ms": 2508
+        },
+        {
+          "ts": "2026-12-30T21:39:40Z",
+          "up": true,
+          "code": 200,
+          "ms": 2400
         }
       ]
     },
@@ -289,7 +325,7 @@
       "url": "https://cost-monitor-collector-saijouud3q-uc.a.run.app/health",
       "up": true,
       "statusCode": 200,
-      "latencyMs": 472,
+      "latencyMs": 115,
       "uptimePct": 100.0,
       "history": [
         {
@@ -327,6 +363,12 @@
           "up": true,
           "code": 200,
           "ms": 472
+        },
+        {
+          "ts": "2026-12-30T21:39:40Z",
+          "up": true,
+          "code": 200,
+          "ms": 115
         }
       ]
     }
