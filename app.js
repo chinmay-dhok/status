@@ -42,6 +42,14 @@
     return node;
   }
 
+  const isStandaloneApp = () =>
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true ||
+    /ChinmayOSAndroid/i.test(navigator.userAgent);
+  const isEcoMobileOrApp = () =>
+    isStandaloneApp() || window.matchMedia("(max-width: 860px)").matches;
+  const useBlank = (ext) => (ext && !isEcoMobileOrApp() ? "_blank" : null);
+
   function render(data) {
     const services = Array.isArray(data.services) ? data.services : [];
     const upCount = services.filter((s) => s.up).length;
@@ -103,7 +111,7 @@
         return el("article", { class: "service-card" },
           el("div", { class: "svc-top" },
             el("div", { class: "svc-title" },
-              el("a", { class: "svc-name", href: s.url, target: "_blank", rel: "noopener noreferrer", text: s.name }),
+              el("a", { class: "svc-name", href: s.url, target: useBlank(true), rel: "noopener noreferrer", text: s.name }),
               el("span", { class: "svc-url", text: s.url })
             ),
             el("div", { class: "svc-stats" },
@@ -167,14 +175,7 @@
     return svg;
   }
 
-  const isStandaloneApp = () =>
-    window.matchMedia("(display-mode: standalone)").matches ||
-    window.navigator.standalone === true ||
-    /ChinmayOSAndroid/i.test(navigator.userAgent);
-  const isEcoMobileOrApp = () =>
-    isStandaloneApp() || window.matchMedia("(max-width: 860px)").matches;
-
-  // Strip target="_blank" on mobile/PWA/Android so links open cleanly in-window
+  // Strip target="_blank" on mobile/PWA/Android so static links open cleanly in-window
   if (isEcoMobileOrApp()) {
     document.querySelectorAll('a[target="_blank"]').forEach((a) => a.removeAttribute("target"));
   }
@@ -184,7 +185,6 @@
   if (ecoWrap && ecoBtn) {
     const menu = el("div", { id: "eco-switcher-menu", class: "eco-menu", role: "menu", "aria-label": "Chinmay Ecosystem switcher" });
     menu.hidden = true;
-    const useBlank = (ext) => (ext && !isEcoMobileOrApp() ? "_blank" : null);
 
     const head = el("div", { class: "eco-menu-head" },
       el("img", { src: "./icons/logo.svg", width: "18", height: "18", alt: "" }),
@@ -257,8 +257,12 @@
         e.preventDefault();
         items[items.length - 1].focus();
       } else if (e.key === "Tab") {
-        e.preventDefault();
-        setOpen(false, true);
+        if (e.shiftKey) {
+          e.preventDefault();
+          setOpen(false, true);
+        } else {
+          setOpen(false, false);
+        }
       } else if (e.key === "Escape") {
         e.preventDefault();
         setOpen(false, true);
