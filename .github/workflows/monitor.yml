@@ -5,6 +5,9 @@ on:
     - cron: "*/15 * * * *"
   workflow_dispatch:
 
+env:
+  DO_NOT_TRACK: "1"
+
 permissions:
   contents: write
 
