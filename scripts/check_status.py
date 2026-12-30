@@ -17,7 +17,6 @@ ENDPOINTS = [
     {"id": "mcp", "name": "Hub MCP Worker", "url": "https://mcp.chinmaydhok.com/health", "expect": [200]},
     {"id": "bootcamp", "name": "Bootcamp Redirect", "url": "https://bootcamp.chinmaydhok.com/", "expect": [200, 301, 302]},
     {"id": "cost-monitor", "name": "Cost Monitor Collector (Cloud Run)", "url": "https://cost-monitor-collector-saijouud3q-uc.a.run.app/health", "expect": [200]},
-    {"id": "ambient-macro", "name": "Ambient Macro Engine (Cloud Run)", "url": "https://ambient-macro-engine-x7zw5hxsga-el.a.run.app/health", "expect": [200]},
 ]
 
 DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "status.json"
