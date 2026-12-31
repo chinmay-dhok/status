@@ -20,3 +20,7 @@ concurrency:
 jobs:
   security:
     uses: chinmay-dhok/.github/.github/workflows/security-scan.yml@main
+  layout-a11y:
+    uses: chinmay-dhok/.github/.github/workflows/a11y-layout-qa.yml@main
+    with:
+      routes: "/"
