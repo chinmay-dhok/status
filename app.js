@@ -136,11 +136,21 @@
     applyTheme(cur);
   });
 
-  fetch("./data/status.json", { cache: "no-store" })
-    .then((r) => {
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      return r.json();
-    })
+  const LIVE_STATUS_URL = `https://raw.githubusercontent.com/chinmay-dhok/status/status-data/data/status.json?t=${Date.now()}`;
+  const isLocalHost = ["127.0.0.1", "localhost"].includes(window.location.hostname);
+
+  const loadStatus = async () => {
+    const urls = isLocalHost ? ["./data/status.json"] : [LIVE_STATUS_URL, "./data/status.json"];
+    for (const url of urls) {
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (res.ok) return await res.json();
+      } catch {}
+    }
+    throw new Error("All status feeds unavailable");
+  };
+
+  loadStatus()
     .then(render)
     .catch(() => {
       const title = document.getElementById("overall-title");
