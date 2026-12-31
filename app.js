@@ -42,6 +42,14 @@
     return node;
   }
 
+  const isStandaloneApp = () =>
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true ||
+    /ChinmayOSAndroid/i.test(navigator.userAgent);
+  const isEcoMobileOrApp = () =>
+    isStandaloneApp() || window.matchMedia("(max-width: 860px)").matches;
+  const useBlank = (ext) => (ext && !isEcoMobileOrApp() ? "_blank" : null);
+
   function render(data) {
     const services = Array.isArray(data.services) ? data.services : [];
     const upCount = services.filter((s) => s.up).length;
@@ -103,7 +111,7 @@
         return el("article", { class: "service-card" },
           el("div", { class: "svc-top" },
             el("div", { class: "svc-title" },
-              el("a", { class: "svc-name", href: s.url, target: "_blank", rel: "noopener noreferrer", text: s.name }),
+              el("a", { class: "svc-name", href: s.url, target: useBlank(true), rel: "noopener noreferrer", text: s.name }),
               el("span", { class: "svc-url", text: s.url })
             ),
             el("div", { class: "svc-stats" },
@@ -167,17 +175,16 @@
     return svg;
   }
 
+  // Strip target="_blank" on mobile/PWA/Android so static links open cleanly in-window
+  if (isEcoMobileOrApp()) {
+    document.querySelectorAll('a[target="_blank"]').forEach((a) => a.removeAttribute("target"));
+  }
+
   const ecoWrap = document.getElementById("eco-switcher-wrap");
   const ecoBtn = document.getElementById("eco-switcher-btn");
   if (ecoWrap && ecoBtn) {
     const menu = el("div", { id: "eco-switcher-menu", class: "eco-menu", role: "menu", "aria-label": "Chinmay Ecosystem switcher" });
     menu.hidden = true;
-    const isEcoMobileOrApp = () =>
-      window.matchMedia("(display-mode: standalone)").matches ||
-      window.navigator.standalone === true ||
-      window.matchMedia("(max-width: 860px)").matches ||
-      /ChinmayOSAndroid/i.test(navigator.userAgent);
-    const useBlank = (ext) => (ext && !isEcoMobileOrApp() ? "_blank" : null);
 
     const head = el("div", { class: "eco-menu-head" },
       el("img", { src: "./icons/logo.svg", width: "18", height: "18", alt: "" }),
@@ -208,12 +215,14 @@
     menu.append(head, grid);
     ecoWrap.appendChild(menu);
 
-    const setOpen = (open, restore) => {
+    const getMenuItems = () => Array.from(menu.querySelectorAll('[role="menuitem"]'));
+    const setOpen = (open, restore, focusPos = "first") => {
       menu.hidden = !open;
       ecoBtn.setAttribute("aria-expanded", String(open));
       if (open) {
-        const first = menu.querySelector("a[href]");
-        if (first) window.setTimeout(() => first.focus(), 20);
+        const items = getMenuItems();
+        const target = focusPos === "last" ? items[items.length - 1] : items[0];
+        if (target) window.setTimeout(() => target.focus(), 20);
       } else if (restore) {
         ecoBtn.focus();
       }
@@ -221,6 +230,43 @@
     ecoBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       setOpen(menu.hidden, false);
+    });
+    ecoBtn.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        setOpen(true, false, "first");
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        setOpen(true, false, "last");
+      }
+    });
+    menu.addEventListener("keydown", (e) => {
+      const items = getMenuItems();
+      if (!items.length) return;
+      const idx = items.indexOf(document.activeElement);
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        items[(idx + 1 + items.length) % items.length].focus();
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        items[(idx - 1 + items.length) % items.length].focus();
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        items[0].focus();
+      } else if (e.key === "End") {
+        e.preventDefault();
+        items[items.length - 1].focus();
+      } else if (e.key === "Tab") {
+        if (e.shiftKey) {
+          e.preventDefault();
+          setOpen(false, true);
+        } else {
+          setOpen(false, false);
+        }
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        setOpen(false, true);
+      }
     });
     document.addEventListener("click", (e) => {
       if (!menu.hidden && !ecoWrap.contains(e.target)) setOpen(false, false);
@@ -230,7 +276,9 @@
     });
   }
 
-  if (!document.getElementById("eco-dock")) {
+  // Only show bottom eco-dock inside installed PWA or Android app (never regular mobile web)
+  if (isStandaloneApp() && !document.getElementById("eco-dock")) {
+    document.body.classList.add("has-eco-dock");
     const dock = el("nav", { id: "eco-dock", class: "eco-dock", "aria-label": "Ecosystem bottom navigation" });
     [
       { label: "App", href: "https://app.chinmaydhok.com/", icon: "grid", active: false, ext: true },
@@ -243,7 +291,7 @@
         class: `eco-dock-item${it.active ? " is-active" : ""}`,
         href: it.href,
         "aria-current": it.active ? "page" : null,
-        target: it.ext ? "_blank" : null,
+        target: useBlank(it.ext),
         rel: it.ext ? "noopener noreferrer" : null
       }, makeSvgIcon(it.icon, 18), el("span", { text: it.label }));
       dock.appendChild(a);
