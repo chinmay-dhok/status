@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ENDPOINTS = [
-    {"id": "app", "name": "Chinmay Ecosystem OS (app.chinmaydhok.com)", "url": "https://app.chinmaydhok.com/", "expect": [200]},
+    {"id": "app", "name": "Chinmay Ecosystem OS Gate (SSO)", "url": "https://app.chinmaydhok.com/", "expect": [200, 302]},
     {"id": "portfolio", "name": "Portfolio (chinmaydhok.com)", "url": "https://chinmaydhok.com/", "expect": [200]},
     {"id": "hub", "name": "Zero-Trust Hub API", "url": "https://hub.chinmaydhok.com/api/health", "expect": [200]},
     {"id": "learning", "name": "Learning Cloud Gate", "url": "https://learning.chinmaydhok.com/", "expect": [200, 302]},
