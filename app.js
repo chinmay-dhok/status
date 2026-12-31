@@ -202,7 +202,6 @@
     );
     const grid = el("div", { class: "eco-menu-grid" });
     [
-      { label: "Chinmay OS", sub: "Launcher", href: "https://app.chinmaydhok.com/", icon: "grid", current: false, ext: true },
       { label: "Portfolio", sub: "Public", href: "https://chinmaydhok.com/", icon: "globe", current: false, ext: true },
       { label: "Chinmay Hub", sub: "Google SSO", href: "https://hub.chinmaydhok.com/", icon: "cloud", current: false, ext: true },
       { label: "Learning", sub: "Invite SSO", href: "https://learning.chinmaydhok.com/", icon: "school", current: false, ext: true },
@@ -286,26 +285,7 @@
     });
   }
 
-  // Only show bottom eco-dock inside installed PWA or Android app (never regular mobile web)
-  if (isStandaloneApp() && !document.getElementById("eco-dock")) {
-    document.body.classList.add("has-eco-dock");
-    const dock = el("nav", { id: "eco-dock", class: "eco-dock", "aria-label": "Ecosystem bottom navigation" });
-    [
-      { label: "App", href: "https://app.chinmaydhok.com/", icon: "grid", active: false, ext: true },
-      { label: "Portfolio", href: "https://chinmaydhok.com/", icon: "globe", active: false, ext: true },
-      { label: "Hub", href: "https://hub.chinmaydhok.com/", icon: "cloud", active: false, ext: true },
-      { label: "Learning", href: "https://learning.chinmaydhok.com/", icon: "school", active: false, ext: true },
-      { label: "Status", href: "/", icon: "pulse", active: true, ext: false }
-    ].forEach((it) => {
-      const a = el("a", {
-        class: `eco-dock-item${it.active ? " is-active" : ""}`,
-        href: it.href,
-        "aria-current": it.active ? "page" : null,
-        target: useBlank(it.ext),
-        rel: it.ext ? "noopener noreferrer" : null
-      }, makeSvgIcon(it.icon, 18), el("span", { text: it.label }));
-      dock.appendChild(a);
-    });
-    document.body.appendChild(dock);
-  }
+  // Single-layer navigation: no duplicate floating bottom eco-dock on status page.
+  document.getElementById("eco-dock")?.remove();
+  document.body.classList.remove("has-eco-dock");
 })();
