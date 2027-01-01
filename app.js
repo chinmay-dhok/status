@@ -140,14 +140,14 @@
   const isLocalHost = ["127.0.0.1", "localhost"].includes(window.location.hostname);
 
   const loadStatus = async () => {
-    const urls = isLocalHost ? ["./data/status.json"] : [LIVE_STATUS_URL, "./data/status.json"];
+    const urls = isLocalHost ? ["./data/status.json"] : [LIVE_STATUS_URL];
     for (const url of urls) {
       try {
         const res = await fetch(url, { cache: "no-store" });
         if (res.ok) return await res.json();
       } catch {}
     }
-    throw new Error("All status feeds unavailable");
+    throw new Error("Live status feed unavailable");
   };
 
   loadStatus()
